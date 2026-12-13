@@ -1,0 +1,41 @@
+# Anchor
+target/
+**/*.rs.bk
+.anchor/
+
+# Rust
+Cargo.lock
+*.swp
+*.swo
+*~
+
+# Node
+node_modules/
+dist/
+*.tsbuildinfo
+.env
+.env.local
+
+# IDEs
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+.DS_Store
+
+# OS
+Thumbs.db
+
+# Build artifacts
+*.o
+*.a
+*.so
+*.dylib
+
+# Testing
+coverage/
+.nyc_output/
+
+# Deployment
+.vercel/
+.netlify/

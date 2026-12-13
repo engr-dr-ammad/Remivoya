@@ -1,0 +1,21 @@
+[build]
+skip-lint = false
+
+[programs.devnet]
+remittance = "RemNw6xVdBQhKNaKkdLR6xLjB4TbKMPVVrU7gP1FCMQ"
+
+[programs.testnet]
+remittance = "RemNw6xVdBQhKNaKkdLR6xLjB4TbKMPVVrU7gP1FCMQ"
+
+[programs.mainnet]
+remittance = "RemNw6xVdBQhKNaKkdLR6xLjB4TbKMPVVrU7gP1FCMQ"
+
+[registry]
+url = "https://api.github.com"
+
+[provider]
+cluster = "Devnet"
+wallet = "~/.config/solana/id.json"
+
+[scripts]
+test = "yarn run ts-mocha --timeout 1000000 tests/**/*.ts"
