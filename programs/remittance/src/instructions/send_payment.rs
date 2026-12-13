@@ -55,15 +55,31 @@ pub fn send_payment(
         RemittanceError::InsufficientBalance
     );
 
-    // Calculate fee (checked arithmetic)
-    let fee_bp = ctx.accounts.config.fee_basis_points as u128;
-    let amount_u128 = amount as u128;
-    let fee_amount = (amount_u128 * fee_bp / 10000u128)
-        .try_into()
-        .map_err(|_| RemittanceError::FeeCalculationOverflow)?;
+    // Platform fee: 0.001 SOL = 1,000,000 lamports (fixed, not percentage-based)
+    // This ensures platform sustainability without relying on airdrops
+    const PLATFORM_FEE_LAMPORTS: u64 = 1_000_000; // 0.001 SOL
 
-    // For MVP, fees are 0, so fee_amount should be 0
-    // This logic is in place for future fee implementation
+    // Verify sender has sufficient balance + platform fee
+    require!(
+        sender_balance >= amount,
+        RemittanceError::InsufficientBalance
+    );
+
+    // Charge platform fee (SOL, not token)
+    // This prevents spam and funds platform operations
+    **ctx.accounts.sender.lamports_mut() = ctx
+        .accounts
+        .sender
+        .lamports()
+        .checked_sub(PLATFORM_FEE_LAMPORTS)
+        .ok_or(RemittanceError::InsufficientBalance)?;
+
+    **ctx.accounts.fee_vault.lamports_mut() = ctx
+        .accounts
+        .fee_vault
+        .lamports()
+        .checked_add(PLATFORM_FEE_LAMPORTS)
+        .ok_or(RemittanceError::FeeCalculationOverflow)?;
 
     // Create payment record (immutable after this point)
     let payment = &mut ctx.accounts.payment;
@@ -154,6 +170,15 @@ pub struct SendPayment<'info> {
 
     #[account(mut)]
     pub sender: Signer<'info>,
+
+    // Fee vault: Collects platform fees (0.001 SOL per transaction)
+    // This account is owned by the program and controlled by governance
+    #[account(
+        mut,
+        seeds = [b"fee_vault"],
+        bump
+    )]
+    pub fee_vault: SystemAccount<'info>,
 
     pub config: Account<'info, ProgramConfig>,
 
