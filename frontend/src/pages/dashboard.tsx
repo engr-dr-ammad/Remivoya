@@ -5,9 +5,10 @@ import { useWalletModal } from '@solana/wallet-adapter-react-ui';
 interface Transaction {
   id: string;
   referenceId: string;
-  amount: string;
+  sender: string;
   recipient: string;
-  timestamp: Date;
+  amount: string;
+  timestamp: number;
   status: 'completed' | 'pending' | 'cancelled';
   signature: string;
 }
@@ -18,6 +19,7 @@ export default function Dashboard() {
   const [transactions, setTransactions] = useState<Transaction[]>([]);
   const [loading, setLoading] = useState(false);
   const [filter, setFilter] = useState<'all' | 'sent' | 'received'>('all');
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     if (connected && publicKey) {
@@ -26,38 +28,44 @@ export default function Dashboard() {
   }, [connected, publicKey]);
 
   const loadTransactions = async () => {
+    if (!publicKey) return;
+
     setLoading(true);
+    setError(null);
+
     try {
-      // TODO: Fetch transactions from blockchain indexer
-      // This is a placeholder with mock data
+      const response = await fetch(
+        `/api/transactions?address=${publicKey.toBase58()}&limit=100`
+      );
 
-      const mockTransactions: Transaction[] = [
-        {
-          id: '1',
-          referenceId: 'invoice-001',
-          amount: '100.00',
-          recipient: 'EPjFWdd5Au57zK84d8KZkSKVV287yZ9d307G2CCLn3U',
-          timestamp: new Date(Date.now() - 2 * 60 * 60 * 1000),
-          status: 'completed',
-          signature: 'abc123def456',
-        },
-        {
-          id: '2',
-          referenceId: 'payment-456',
-          amount: '50.50',
-          recipient: 'EPjFWdd5Au57zK84d8KZkSKVV287yZ9d307G2CCLn3U',
-          timestamp: new Date(Date.now() - 24 * 60 * 60 * 1000),
-          status: 'completed',
-          signature: 'xyz789uvw012',
-        },
-      ];
+      if (!response.ok) {
+        throw new Error('Failed to fetch transactions');
+      }
 
-      setTransactions(mockTransactions);
-    } catch (error) {
-      console.error('Failed to load transactions:', error);
+      const data: Transaction[] = await response.json();
+      setTransactions(data);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Failed to load transactions');
+      console.error('Error loading transactions:', err);
     } finally {
       setLoading(false);
     }
+  };
+
+  const getNetworkUrl = () => {
+    const network = process.env.NEXT_PUBLIC_SOLANA_NETWORK || 'devnet';
+    return network === 'localhost' ? 'devnet' : network;
+  };
+
+  const getTxUrl = (signature: string) => {
+    return `https://solscan.io/tx/${signature}?cluster=${getNetworkUrl()}`;
+  };
+
+  const getTotalSent = () => {
+    return transactions
+      .filter((tx) => tx.status === 'completed')
+      .reduce((sum, tx) => sum + parseFloat(tx.amount || '0'), 0)
+      .toFixed(2);
   };
 
   if (!connected) {
@@ -85,7 +93,7 @@ export default function Dashboard() {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
         <SummaryCard
           title="Total Sent"
-          value="150.50 USDC"
+          value={`${getTotalSent()} USDC`}
           icon="📤"
         />
         <SummaryCard
@@ -117,6 +125,24 @@ export default function Dashboard() {
         ))}
       </div>
 
+      {/* Refresh Button */}
+      <div className="mb-6">
+        <button
+          onClick={loadTransactions}
+          disabled={loading}
+          className="btn btn-secondary"
+        >
+          {loading ? 'Refreshing...' : '🔄 Refresh'}
+        </button>
+      </div>
+
+      {/* Error Message */}
+      {error && (
+        <div className="bg-red-50 border border-red-200 rounded-lg p-4 mb-6">
+          <p className="text-sm text-red-700">{error}</p>
+        </div>
+      )}
+
       {/* Transactions Table */}
       {loading ? (
         <div className="text-center py-12">
@@ -147,13 +173,13 @@ export default function Dashboard() {
                 {transactions.map((tx) => (
                   <tr key={tx.id} className="hover:bg-gray-50 transition">
                     <td className="px-6 py-4 text-sm font-semibold text-gray-900">
-                      {tx.referenceId}
+                      {tx.referenceId.length > 20 ? tx.referenceId.substring(0, 20) + '...' : tx.referenceId}
                     </td>
                     <td className="px-6 py-4 text-sm text-gray-600 font-mono">
                       {tx.recipient.slice(0, 8)}...{tx.recipient.slice(-4)}
                     </td>
                     <td className="px-6 py-4 text-sm text-right font-semibold text-gray-900">
-                      {tx.amount} USDC
+                      {parseFloat(tx.amount).toFixed(2)} USDC
                     </td>
                     <td className="px-6 py-4 text-sm">
                       <span className={`badge ${
@@ -167,13 +193,12 @@ export default function Dashboard() {
                       </span>
                     </td>
                     <td className="px-6 py-4 text-sm text-gray-600">
-                      {tx.timestamp.toLocaleDateString()} {tx.timestamp.toLocaleTimeString()}
+                      {new Date(tx.timestamp * 1000).toLocaleDateString()}{' '}
+                      {new Date(tx.timestamp * 1000).toLocaleTimeString()}
                     </td>
                     <td className="px-6 py-4 text-sm text-center">
                       <a
-                        href={`https://solscan.io/tx/${tx.signature}?cluster=${
-                          process.env.NEXT_PUBLIC_SOLANA_NETWORK || 'devnet'
-                        }`}
+                        href={getTxUrl(tx.signature)}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="text-blue-600 hover:text-blue-700 font-semibold"
@@ -190,11 +215,45 @@ export default function Dashboard() {
       )}
 
       {/* Export Section */}
-      <div className="mt-8 bg-gray-50 rounded-lg p-6 text-center">
-        <p className="text-gray-600 mb-4">Need to export your transactions?</p>
-        <button className="btn btn-secondary">
-          Download CSV
-        </button>
+      {transactions.length > 0 && (
+        <div className="mt-8 bg-gray-50 rounded-lg p-6 text-center">
+          <p className="text-gray-600 mb-4">Need to export your transactions?</p>
+          <button
+            onClick={() => {
+              const csv = [
+                ['Reference', 'Recipient', 'Amount', 'Status', 'Date', 'Signature'].join(','),
+                ...transactions.map((tx) =>
+                  [
+                    tx.referenceId,
+                    tx.recipient,
+                    tx.amount,
+                    tx.status,
+                    new Date(tx.timestamp * 1000).toISOString(),
+                    tx.signature,
+                  ].join(',')
+                ),
+              ].join('\n');
+
+              const blob = new Blob([csv], { type: 'text/csv' });
+              const url = window.URL.createObjectURL(blob);
+              const a = document.createElement('a');
+              a.href = url;
+              a.download = `remivoya-transactions-${new Date().toISOString().split('T')[0]}.csv`;
+              a.click();
+            }}
+            className="btn btn-secondary"
+          >
+            📥 Download CSV
+          </button>
+        </div>
+      )}
+
+      {/* Info Box */}
+      <div className="mt-8 bg-blue-50 rounded-lg p-6 border border-blue-200">
+        <p className="text-sm text-blue-800">
+          <strong>ℹ️ Dashboard Status:</strong> Transactions are indexed from on-chain events. It may take a few seconds
+          for new transactions to appear. Click Refresh to check for updates.
+        </p>
       </div>
     </div>
   );
