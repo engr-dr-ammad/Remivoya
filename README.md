@@ -1,12 +1,47 @@
 # Remivoya: Non-Custodial Remittance Platform on Solana
 
-A decentralized alternative to Western Union built on Solana. Send and receive stablecoins globally with zero custody risk, low fees, and fast settlement.
+🌍 **A decentralized alternative to Western Union built on Solana**
 
-**Author:** Ammad Aslam
+Send and receive stablecoins globally with zero custody risk, low fees, and fast settlement.
+
+**Author:** Ammad Aslam  
+**Status:** ✅ MVP Complete - Ready for Public dApp Deployment  
+**Network:** Solana Testnet  
+**Fee:** 0.001 SOL per transaction  
+**Security:** End-to-End Encrypted (AES-256-GCM)
 
 ## 🚀 Vision
 
 Create a platform where users can send and receive money (primarily USDC) globally in a non-custodial way, with maximum security, low fees, fast settlement, and strong resistance to common attack vectors. Users always control their private keys.
+
+---
+
+## 🌐 Deploy as Public dApp
+
+**Remivoya is ready to deploy as a public decentralized application!**
+
+### Quick Deploy (5-15 minutes):
+
+1. **Smart Contract Deployment** (Local Machine)
+   ```bash
+   cd /path/to/Remivoya
+   ./scripts/deploy-testnet.sh
+   ```
+
+2. **Frontend Hosting** (Vercel/Netlify)
+   ```bash
+   cd frontend
+   vercel  # or netlify deploy --prod
+   ```
+
+3. **Share Public dApp URL**
+   ```
+   https://remivoya.vercel.app
+   ```
+
+👉 **Full deployment guide:** See [DAPP_DEPLOYMENT.md](./DAPP_DEPLOYMENT.md)
+
+---
 
 ## 📋 Project Structure
 
@@ -311,6 +346,18 @@ anchor deploy --provider.cluster mainnet
 - [ ] Sanctions list checking
 - [ ] Reporting tools
 
+## 📖 Complete Documentation
+
+| Guide | Purpose |
+|-------|---------|
+| [DAPP_DEPLOYMENT.md](./DAPP_DEPLOYMENT.md) | 🌐 Deploy as public dApp to Vercel/Netlify |
+| [ENCRYPTION_SECURITY.md](./ENCRYPTION_SECURITY.md) | 🔐 End-to-end encryption architecture |
+| [SECURITY.md](./SECURITY.md) | 🛡️ Threat model & security audit checklist |
+| [TESTNET_DEPLOYMENT.md](./TESTNET_DEPLOYMENT.md) | 🚀 Deploy smart contract to testnet |
+| [MAINNET_DEPLOYMENT.md](./MAINNET_DEPLOYMENT.md) | 🌍 Mainnet deployment (after audit) |
+| [DEVELOPMENT.md](./DEVELOPMENT.md) | 💻 Local devnet setup & testing |
+| [FEE_MODEL.md](./FEE_MODEL.md) | 💰 Platform economics (0.001 SOL/tx) |
+
 ## 📚 References
 
 - [Anchor Documentation](https://www.anchor-lang.com/)
@@ -318,12 +365,21 @@ anchor deploy --provider.cluster mainnet
 - [Solana Pay](https://docs.solanapay.com/)
 - [SPL Token-2022](https://github.com/solana-labs/solana-program-library/tree/master/token-2022)
 
+## 🔗 Links
+
+- **GitHub:** https://github.com/engr-dr-ammad/Remivoya
+- **Program ID (Testnet):** `RemNw6xVdBQhKNaKkdLR6xLjB4TbKMPVVrU7gP1FCMQ`
+- **Solscan Explorer:** https://solscan.io?cluster=testnet
+- **Phantom Wallet:** https://phantom.app
+- **Testnet SOL Faucet:** https://solfaucet.com
+
 ## 📄 License
 
 MIT
 
 ---
 
-**Last Updated**: 2026-12-13  
-**Status**: MVP Development  
-**Security**: Pre-Audit
+**Last Updated:** 2026-12-14  
+**Status:** ✅ MVP Complete - Ready for Public dApp Deployment  
+**Security:** End-to-End Encrypted (Pre-Audit)  
+**Author:** Ammad Aslam
