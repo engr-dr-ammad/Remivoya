@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Remivoya - Investment & Partnership Opportunity</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            background: #f8f9fa;
+        }
+
+        /* Color Scheme - International Standard */
+        :root {
+            --primary-blue: #1a365d;      /* Deep Navy Blue */
+            --secondary-blue: #2d5a8c;    /* Professional Blue */
+            --accent-gold: #d4af37;       /* Gold */
+            --accent-teal: #20c997;       /* Teal */
+            --light-bg: #f8f9fa;          /* Off-white */
+            --text-dark: #2c3e50;         /* Dark Gray */
+            --text-light: #7f8c8d;        /* Light Gray */
+            --white: #ffffff;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+            color: var(--white);
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 3em;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        header .tagline {
+            font-size: 1.3em;
+            opacity: 0.95;
+            margin-bottom: 1rem;
+        }
+
+        header .cta-button {
+            display: inline-block;
+            background: var(--accent-gold);
+            color: var(--primary-blue);
+            padding: 0.8rem 2rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        header .cta-button:hover {
+            background: #f0d699;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
+        }
+
+        /* Navigation */
+        nav {
+            background: var(--white);
+            padding: 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        nav li {
+            margin: 0;
+        }
+
+        nav a {
+            display: block;
+            padding: 1rem 1.5rem;
+            color: var(--primary-blue);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+        }
+
+        nav a:hover {
+            background: var(--light-bg);
+            color: var(--accent-teal);
+            border-bottom-color: var(--accent-teal);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Section */
+        section {
+            margin: 3rem 0;
+            padding: 2rem;
+            background: var(--white);
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        section h2 {
+            color: var(--primary-blue);
+            font-size: 2.2em;
+            margin-bottom: 1rem;
+            border-bottom: 3px solid var(--accent-gold);
+            padding-bottom: 0.5rem;
+        }
+
+        section h3 {
+            color: var(--secondary-blue);
+            font-size: 1.5em;
+            margin-top: 1.5rem;
+            margin-bottom: 0.8rem;
+        }
+
+        section p {
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+            line-height: 1.8;
+        }
+
+        /* Grid Layout */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .card {
+            background: linear-gradient(135deg, #f8f9fa 0%, var(--white) 100%);
+            border-left: 4px solid var(--accent-teal);
+            padding: 1.5rem;
+            border-radius: 5px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(32, 201, 151, 0.1);
+        }
+
+        .card h4 {
+            color: var(--primary-blue);
+            font-size: 1.2em;
+            margin-bottom: 0.8rem;
+        }
+
+        .card p {
+            color: var(--text-light);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Stats */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .stat-box {
+            text-align: center;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+            color: var(--white);
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(26, 54, 93, 0.1);
+        }
+
+        .stat-box .number {
+            font-size: 2.5em;
+            font-weight: 700;
+            color: var(--accent-gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-box .label {
+            font-size: 1em;
+            opacity: 0.9;
+        }
+
+        /* Investment Table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+        }
+
+        th {
+            background: var(--primary-blue);
+            color: var(--white);
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        tr:hover {
+            background: var(--light-bg);
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .timeline-item {
+            margin-left: 2rem;
+            margin-bottom: 2rem;
+            padding-left: 2rem;
+            border-left: 3px solid var(--accent-teal);
+            position: relative;
+        }
+
+        .timeline-item:before {
+            content: '';
+            position: absolute;
+            left: -8px;
+            top: 0;
+            width: 13px;
+            height: 13px;
+            background: var(--accent-gold);
+            border-radius: 50%;
+        }
+
+        .timeline-item h4 {
+            color: var(--primary-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Features List */
+        .features {
+            list-style: none;
+        }
+
+        .features li {
+            padding: 0.8rem 0;
+            padding-left: 2rem;
+            position: relative;
+            color: var(--text-dark);
+        }
+
+        .features li:before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--accent-teal);
+            font-weight: 700;
+            font-size: 1.2em;
+        }
+
+        /* Comparison Table */
+        .comparison {
+            overflow-x: auto;
+        }
+
+        /* Call to Action */
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+            color: var(--white);
+            padding: 3rem;
+            border-radius: 8px;
+            text-align: center;
+            margin: 2rem 0;
+        }
+
+        .cta-section h2 {
+            border-color: var(--accent-gold);
+            color: var(--white);
+        }
+
+        .cta-section p {
+            color: rgba(255,255,255,0.95);
+            margin-bottom: 1.5rem;
+        }
+
+        .button {
+            display: inline-block;
+            background: var(--accent-gold);
+            color: var(--primary-blue);
+            padding: 1rem 2.5rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1em;
+            margin: 0.5rem;
+        }
+
+        .button:hover {
+            background: #f0d699;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .button-secondary {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid var(--accent-gold);
+        }
+
+        .button-secondary:hover {
+            background: var(--accent-gold);
+            color: var(--primary-blue);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary-blue);
+            color: var(--white);
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        footer a {
+            color: var(--accent-gold);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2em;
+            }
+
+            nav ul {
+                flex-direction: column;
+            }
+
+            nav a {
+                border-bottom: none;
+                border-left: 3px solid transparent;
+            }
+
+            nav a:hover {
+                border-left-color: var(--accent-teal);
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 1rem;
+                margin: 1rem 0;
+            }
+        }
+
+        /* Highlights */
+        .highlight {
+            background: rgba(212, 175, 55, 0.1);
+            padding: 1.5rem;
+            border-left: 4px solid var(--accent-gold);
+            border-radius: 5px;
+            margin: 1.5rem 0;
+        }
+
+        .highlight strong {
+            color: var(--primary-blue);
+        }
+
+        /* Badges */
+        .badge {
+            display: inline-block;
+            background: var(--accent-teal);
+            color: var(--white);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85em;
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <h1>🌍 REMIVOYA</h1>
+        <div class="tagline">Non-Custodial Remittance Platform on Solana</div>
+        <p style="margin-bottom: 1rem; opacity: 0.9;">Revolutionizing Global Money Transfers with 50,000x Lower Fees</p>
+        <a href="#contact" class="cta-button">📧 Investment Inquiry</a>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <ul>
+            <li><a href="#opportunity">The Opportunity</a></li>
+            <li><a href="#investment">Investment Terms</a></li>
+            <li><a href="#market">Market</a></li>
+            <li><a href="#roadmap">Roadmap</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <!-- Executive Summary -->
+        <section id="opportunity">
+            <h2>💡 The Opportunity</h2>
+            <div class="highlight">
+                <strong>Investment Range:</strong> $30,000 - $100,000 USD<br>
+                <strong>Equity per $30K:</strong> 1% ownership<br>
+                <strong>Projected ROI:</strong> 10-100x in 3-5 years<br>
+                <strong>Market Size:</strong> $600B+ global remittances
+            </div>
+
+            <p>Remivoya is disrupting the $600+ billion global remittance market by offering:</p>
+            <ul class="features">
+                <li><strong>50,000x Lower Fees:</strong> 0.001 SOL vs 7-10% industry average</li>
+                <li><strong>Instant Settlement:</strong> Blockchain-based, no intermediaries</li>
+                <li><strong>Non-Custodial:</strong> Users always control their funds</li>
+                <li><strong>Military-Grade Encryption:</strong> End-to-end encrypted, zero-knowledge</li>
+                <li><strong>24/7 Operation:</strong> No banking hours, global access</li>
+                <li><strong>Open-Source:</strong> Transparent, auditable code</li>
+            </ul>
+
+            <h3>Why Now?</h3>
+            <p>The convergence of crypto adoption, stablecoin maturity, and regulatory clarity creates a perfect market window for Remivoya to capture significant market share. First-mover advantage in Solana's fintech ecosystem is critical.</p>
+
+            <div class="stats">
+                <div class="stat-box">
+                    <div class="number">$600B+</div>
+                    <div class="label">Annual Remittance Market</div>
+                </div>
+                <div class="stat-box">
+                    <div class="number">1.3B+</div>
+                    <div class="label">Global Users</div>
+                </div>
+                <div class="stat-box">
+                    <div class="number">50,000x</div>
+                    <div class="label">Cost Reduction vs Industry</div>
+                </div>
+                <div class="stat-box">
+                    <div class="number">100%</div>
+                    <div class="label">Non-Custodial</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Investment Terms -->
+        <section id="investment">
+            <h2>💰 Investment Structure</h2>
+
+            <h3>Investment Tiers</h3>
+            <table>
+                <tr>
+                    <th>Tier</th>
+                    <th>Investment</th>
+                    <th>Equity</th>
+                    <th>Voting Power</th>
+                    <th>Benefits</th>
+                </tr>
+                <tr>
+                    <td><strong>Entry Partner</strong></td>
+                    <td>$30,000</td>
+                    <td>1%</td>
+                    <td>1 vote</td>
+                    <td>Investor updates + quarterly calls</td>
+                </tr>
+                <tr>
+                    <td><strong>Growth Partner</strong></td>
+                    <td>$60,000</td>
+                    <td>2%</td>
+                    <td>2 votes</td>
+                    <td>Board meetings + advisory role</td>
+                </tr>
+                <tr>
+                    <td><strong>Strategic Partner</strong></td>
+                    <td>$100,000+</td>
+                    <td>3.33%+</td>
+                    <td>3.33+ votes</td>
+                    <td>Board seat + executive advisor</td>
+                </tr>
+            </table>
+
+            <h3>Use of Funds ($1M Target Raise)</h3>
+            <div class="grid">
+                <div class="card">
+                    <h4>🔒 Security (5%)</h4>
+                    <p><strong>$50,000</strong></p>
+                    <p>Professional security audit by top-tier firm. Essential before mainnet launch.</p>
+                </div>
+                <div class="card">
+                    <h4>🚀 Deployment (10%)</h4>
+                    <p><strong>$100,000</strong></p>
+                    <p>Mainnet deployment, infrastructure, monitoring, and 24/7 operational support.</p>
+                </div>
+                <div class="card">
+                    <h4>👥 Team (30%)</h4>
+                    <p><strong>$300,000</strong></p>
+                    <p>Senior developers, product managers, marketing, and operations specialists.</p>
+                </div>
+                <div class="card">
+                    <h4>📢 Marketing (25%)</h4>
+                    <p><strong>$250,000</strong></p>
+                    <p>Community building, influencer partnerships, paid acquisition, content.</p>
+                </div>
+                <div class="card">
+                    <h4>🤝 Partnerships (15%)</h4>
+                    <p><strong>$150,000</strong></p>
+                    <p>Integration work with major platforms, distribution channels, co-marketing.</p>
+                </div>
+                <div class="card">
+                    <h4>⚙️ Operations (15%)</h4>
+                    <p><strong>$150,000</strong></p>
+                    <p>Compliance, legal, insurance, infrastructure, contingency reserve.</p>
+                </div>
+            </div>
+
+            <h3>Vesting & Rights</h3>
+            <ul class="features">
+                <li>25% vesting at investment (immediate)</li>
+                <li>25% vesting at Year 1 (mainnet launch)</li>
+                <li>25% vesting at Year 2 (100K+ users milestone)</li>
+                <li>25% vesting at Year 3 (operational milestones)</li>
+                <li>Board representation for $100K+ investors</li>
+                <li>Quarterly investor updates + annual audited financials</li>
+                <li>Pro-rata rights on future rounds</li>
+            </ul>
+        </section>
+
+        <!-- Market -->
+        <section id="market">
+            <h2>📊 Market Opportunity</h2>
+
+            <h3>Target Markets</h3>
+            <div class="grid">
+                <div class="card">
+                    <h4>🇵🇭 Southeast Asia</h4>
+                    <p><strong>$150B+ annually</strong></p>
+                    <p>Philippines, Vietnam, Thailand, Indonesia. Highest crypto adoption rate.</p>
+                    <p><strong>TAM:</strong> $450M-$1.5B at 1-5% penetration</p>
+                </div>
+                <div class="card">
+                    <h4>🇲🇽 Latin America</h4>
+                    <p><strong>$120B+ annually</strong></p>
+                    <p>Mexico, Colombia, Guatemala. Large diaspora populations.</p>
+                    <p><strong>TAM:</strong> $360M-$1.2B at 1-5% penetration</p>
+                </div>
+                <div class="card">
+                    <h4>🌍 Africa & Middle East</h4>
+                    <p><strong>$140B+ annually</strong></p>
+                    <p>Nigeria, Kenya, UAE. Emerging fintech hubs.</p>
+                    <p><strong>TAM:</strong> $420M-$1.4B at 1-5% penetration</p>
+                </div>
+            </div>
+
+            <h3>Competitive Advantages</h3>
+            <ul class="features">
+                <li><strong>Lowest fees:</strong> 0.001 SOL vs Western Union/Wise 7-10%</li>
+                <li><strong>Fastest settlement:</strong> Instant vs 3-7 days</li>
+                <li><strong>Non-custodial:</strong> No counterparty risk, complete transparency</li>
+                <li><strong>24/7 operation:</strong> No banking hours restrictions</li>
+                <li><strong>Military encryption:</strong> End-to-end encrypted, zero-knowledge</li>
+                <li><strong>Regulatory clarity:</strong> Blockchain-based compliance</li>
+                <li><strong>Developer friendly:</strong> Open-source, Solana ecosystem</li>
+                <li><strong>Instant onboarding:</strong> Only need Phantom wallet</li>
+            </ul>
+        </section>
+
+        <!-- Roadmap -->
+        <section id="roadmap">
+            <h2>🗺️ Development Roadmap</h2>
+
+            <h3>Phase 1: Testnet & Validation (Q4 2026 - Q1 2027)</h3>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h4>✓ MVP Deployment (Complete)</h4>
+                    <p>Remivoya dApp live on Solana testnet with full features.</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>✓ Encryption Implemented (Complete)</h4>
+                    <p>End-to-end encrypted data with AES-256-GCM</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>⏳ Security Audit (Q1 2027)</h4>
+                    <p>Professional security audit by top firm ($50K investment)</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>⏳ Community Testing (Q1 2027)</h4>
+                    <p>10K+ test transactions, gather community feedback</p>
+                </div>
+            </div>
+
+            <h3>Phase 2: Mainnet Launch (Q2 2027)</h3>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h4>Audit Completion</h4>
+                    <p>Security audit passed, all findings addressed</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>Mainnet Deployment</h4>
+                    <p>Live on Solana mainnet with real USDC</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>Marketing Launch</h4>
+                    <p>Community acquisition campaigns</p>
+                </div>
+                <div class="timeline-item">
+                    <h4>Partnership Activation</h4>
+                    <p>5+ strategic partners integrated</p>
+                </div>
+            </div>
+
+            <h3>Phase 3: Growth (Q3-Q4 2027)</h3>
+            <ul class="features">
+                <li>100K+ active users</li>
+                <li>$1M+ daily transaction volume</li>
+                <li>10+ country support</li>
+                <li>Premium features launch</li>
+                <li>Governance token preparation</li>
+            </ul>
+
+            <h3>Phase 4: Scale & Governance (2028)</h3>
+            <ul class="features">
+                <li>1M+ active users</li>
+                <li>Governance token launch</li>
+                <li>DAO governance active</li>
+                <li>50+ countries</li>
+                <li>DeFi integrations</li>
+            </ul>
+
+            <h3>Phase 5: Ecosystem (2028-2029)</h3>
+            <ul class="features">
+                <li>Cross-chain transfers</li>
+                <li>Payment protocol</li>
+                <li>Merchant tools</li>
+                <li>On-ramp partnerships</li>
+                <li>IPO/acquisition discussions</li>
+            </ul>
+        </section>
+
+        <!-- Returns Projections -->
+        <section>
+            <h2>📈 Return Projections</h2>
+
+            <h3>Financial Model</h3>
+            <table>
+                <tr>
+                    <th>Year</th>
+                    <th>Monthly Txs</th>
+                    <th>Monthly Revenue</th>
+                    <th>Annual Revenue</th>
+                    <th>Company Valuation</th>
+                    <th>Investment Return (at 1%)</th>
+                </tr>
+                <tr>
+                    <td><strong>Year 1</strong></td>
+                    <td>100K → 1M</td>
+                    <td>$20K → $200K</td>
+                    <td>$240K</td>
+                    <td>$1.2M</td>
+                    <td>$12,000 (40%)</td>
+                </tr>
+                <tr>
+                    <td><strong>Year 2</strong></td>
+                    <td>10M → 20M</td>
+                    <td>$2M → $4M</td>
+                    <td>$24M</td>
+                    <td>$120M</td>
+                    <td>$1.2M (4,000%)</td>
+                </tr>
+                <tr>
+                    <td><strong>Year 3</strong></td>
+                    <td>100M → 500M</td>
+                    <td>$20M → $100M</td>
+                    <td>$500M+</td>
+                    <td>$1B+</td>
+                    <td>$10M+ (33,000%)</td>
+                </tr>
+            </table>
+
+            <h3>Exit Scenarios</h3>
+            <div class="grid">
+                <div class="card">
+                    <h4>🏢 Acquisition (Year 3-4)</h4>
+                    <p><strong>Potential Buyers:</strong> Wise, Western Union, Coinbase, Stripe</p>
+                    <p><strong>Valuation:</strong> $500M-$2B</p>
+                    <p><strong>Your Return:</strong> 50-200x investment</p>
+                </div>
+                <div class="card">
+                    <h4>📊 IPO/Public Markets (Year 4-6)</h4>
+                    <p><strong>Valuation:</strong> $1B-$10B+</p>
+                    <p><strong>Return:</strong> 100-1000x investment</p>
+                    <p><strong>Liquidity:</strong> Full at IPO, ongoing trading</p>
+                </div>
+                <div class="card">
+                    <h4>🪙 Governance Token (Year 2-3)</h4>
+                    <p><strong>Secondary Liquidity:</strong> Token trading</p>
+                    <p><strong>Dividend:</strong> 10-30% annual yield post-profitability</p>
+                    <p><strong>Buyback:</strong> Annual company share buyback program</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Competitive Comparison -->
+        <section>
+            <h2>⚖️ vs Traditional Competitors</h2>
+            <table>
+                <tr>
+                    <th>Feature</th>
+                    <th>Western Union</th>
+                    <th>Wise</th>
+                    <th>Coinbase</th>
+                    <th>Remivoya</th>
+                </tr>
+                <tr>
+                    <td><strong>Fee</strong></td>
+                    <td>8-10%</td>
+                    <td>0.5-2%</td>
+                    <td>1-2%</td>
+                    <td>0.0003% ✓</td>
+                </tr>
+                <tr>
+                    <td><strong>Speed</strong></td>
+                    <td>3-7 days</td>
+                    <td>1-2 days</td>
+                    <td>1 day</td>
+                    <td>Instant ✓</td>
+                </tr>
+                <tr>
+                    <td><strong>Non-Custodial</strong></td>
+                    <td>❌ Custodial</td>
+                    <td>❌ Custodial</td>
+                    <td>❌ Custodial</td>
+                    <td>✓ Yes</td>
+                </tr>
+                <tr>
+                    <td><strong>Encryption</strong></td>
+                    <td>Basic</td>
+                    <td>Standard</td>
+                    <td>Standard</td>
+                    <td>Military-Grade ✓</td>
+                </tr>
+                <tr>
+                    <td><strong>24/7 Operation</strong></td>
+                    <td>❌ Business hours</td>
+                    <td>❌ Business hours</td>
+                    <td>✓ 24/7</td>
+                    <td>✓ 24/7</td>
+                </tr>
+                <tr>
+                    <td><strong>Global Access</strong></td>
+                    <td>Limited</td>
+                    <td>Limited</td>
+                    <td>Limited</td>
+                    <td>Borderless ✓</td>
+                </tr>
+                <tr>
+                    <td><strong>Minimum Transfer</strong></td>
+                    <td>$100</td>
+                    <td>$1</td>
+                    <td>$1</td>
+                    <td>Any amount ✓</td>
+                </tr>
+            </table>
+        </section>
+
+        <!-- Team & Advisors -->
+        <section>
+            <h2>👥 Team & Leadership</h2>
+
+            <div class="grid">
+                <div class="card">
+                    <h4>Ammad Aslam</h4>
+                    <p><strong>Founder & CEO</strong></p>
+                    <p>Solana smart contract engineer with 15+ years fintech experience. Full-stack blockchain developer.</p>
+                    <p><span class="badge">Blockchain</span><span class="badge">Fintech</span><span class="badge">Solana</span></p>
+                </div>
+            </div>
+
+            <h3>Advisory Board (Forming)</h3>
+            <ul class="features">
+                <li>Former executives from Wise, Western Union, Coinbase</li>
+                <li>Solana ecosystem leaders</li>
+                <li>Regulatory & compliance experts</li>
+                <li>Your investors will join advisory board</li>
+            </ul>
+        </section>
+
+        <!-- Risk & Mitigation -->
+        <section>
+            <h2>⚠️ Risk Management</h2>
+
+            <h3>Key Risks & Mitigations</h3>
+            <div class="grid">
+                <div class="card">
+                    <h4>Regulatory Risk</h4>
+                    <p>Crypto regulations evolving globally</p>
+                    <p><strong>Mitigation:</strong> Compliance team, legal counsel, country-by-country approach</p>
+                </div>
+                <div class="card">
+                    <h4>Technical Risk</h4>
+                    <p>Smart contract vulnerabilities</p>
+                    <p><strong>Mitigation:</strong> Professional security audits, formal verification, insurance</p>
+                </div>
+                <div class="card">
+                    <h4>Market Risk</h4>
+                    <p>Crypto volatility and market downturn</p>
+                    <p><strong>Mitigation:</strong> Stablecoin focus, 3-5 year horizon, diversified revenue</p>
+                </div>
+                <div class="card">
+                    <h4>Competition Risk</h4>
+                    <p>Established players entering market</p>
+                    <p><strong>Mitigation:</strong> First-mover advantage, patents, partnerships</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action -->
+        <div class="cta-section">
+            <h2>🚀 Ready to Join the Future of Remittances?</h2>
+            <p>Be part of the team disrupting a $600B+ market. Invest in Remivoya and 10-100x your investment in 3-5 years.</p>
+            <p><strong>Minimum Investment: $30,000 USD</strong><br>
+            <strong>Equity: 1% per $30K</strong></p>
+            <div>
+                <a href="mailto:partnerships@remivoya.com?subject=Investment%20Inquiry%20-%20Remivoya" class="button">📧 Schedule Call</a>
+                <a href="#" class="button button-secondary">📄 Download Prospectus</a>
+            </div>
+        </div>
+
+        <!-- Contact Section -->
+        <section id="contact">
+            <h2>📞 Contact & Resources</h2>
+
+            <div class="highlight">
+                <p><strong>Email:</strong> <a href="mailto:partnerships@remivoya.com" style="color: var(--accent-teal);">partnerships@remivoya.com</a></p>
+                <p><strong>Website:</strong> <a href="https://remivoya.com" target="_blank" style="color: var(--accent-teal);">remivoya.com</a></p>
+                <p><strong>dApp (Testnet):</strong> <a href="https://remivoya-trust-route.lovable.app" target="_blank" style="color: var(--accent-teal);">https://remivoya-trust-route.lovable.app</a></p>
+                <p><strong>GitHub:</strong> <a href="https://github.com/engr-dr-ammad/Remivoya" target="_blank" style="color: var(--accent-teal);">github.com/engr-dr-ammad/Remivoya</a></p>
+            </div>
+
+            <h3>Key Documents</h3>
+            <ul class="features">
+                <li><strong>Partnership Prospectus</strong> - Detailed investment opportunity (this document)</li>
+                <li><strong>MOU</strong> - Investment & partnership terms</li>
+                <li><strong>Technical Whitepaper</strong> - Smart contract specifications</li>
+                <li><strong>Financial Model</strong> - 5-year projections</li>
+                <li><strong>Market Research</strong> - Industry analysis</li>
+                <li><strong>SAFE Agreement</strong> - Equity purchase document</li>
+            </ul>
+        </section>
+
+        <!-- Legal Disclaimer -->
+        <section>
+            <h2>⚖️ Legal Disclaimer</h2>
+            <p><strong>This document is confidential and intended solely for qualified investors. It is not an offer to sell or a solicitation to buy any security.</strong></p>
+
+            <p>All projections are forward-looking and subject to risks. Past performance does not guarantee future results. This investment is high-risk and you may lose your entire investment.</p>
+
+            <p>By requesting additional information, you agree to these terms and conditions. Consult with legal, tax, and financial advisors before investing.</p>
+
+            <p><strong>Remivoya is a blockchain-based platform. Crypto investments carry significant risks including but not limited to: regulatory changes, market volatility, technical failures, and security vulnerabilities.</strong></p>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 REMIVOYA. All rights reserved.</p>
+        <p>Non-Custodial Remittance Platform on Solana | <a href="https://remivoya.com">remivoya.com</a></p>
+        <p>Author: Ammad Aslam | <a href="mailto:partnerships@remivoya.com">partnerships@remivoya.com</a></p>
+        <p style="margin-top: 1rem; font-size: 0.9em; opacity: 0.8;">
+            <strong>Disclaimer:</strong> This is a confidential investment prospectus. All information is subject to change without notice.
+        </p>
+    </footer>
+</body>
+</html>
